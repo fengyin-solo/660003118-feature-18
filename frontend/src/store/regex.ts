@@ -416,6 +416,23 @@ export const useRegexStore = defineStore('regex', () => {
     }
   })
 
+  const stepStats = computed(() => {
+    if (!matchResult.value) return null
+    const steps = matchResult.value.steps
+    const total = steps.length
+    const backtrackSteps = steps.filter(s => s.isBacktrack).length
+    const successSteps = total - backtrackSteps
+    const successRate = total > 0 ? Math.round((successSteps / total) * 10000) / 100 : 0
+    const backtrackRate = total > 0 ? Math.round((backtrackSteps / total) * 10000) / 100 : 0
+    return {
+      total,
+      successSteps,
+      backtrackSteps,
+      successRate,
+      backtrackRate
+    }
+  })
+
   function execute() {
     error.value = ''
     try {
@@ -481,7 +498,7 @@ export const useRegexStore = defineStore('regex', () => {
 
   return {
     pattern, testString, currentStep, isPlaying, nfa, matchResult, ast, error,
-    selectedTemplate, groupColors, matchHighlight,
+    selectedTemplate, groupColors, matchHighlight, stepStats,
     execute, setPattern, setTestString, applyTemplate,
     stepForward, stepBackward, resetStep, play, stop
   }

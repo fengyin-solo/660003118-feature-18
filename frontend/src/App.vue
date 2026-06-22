@@ -19,12 +19,40 @@
       <div class="lg:w-1/4 space-y-4">
         <div class="bg-slate-800 rounded-lg p-4 border border-slate-700">
           <h3 class="text-sm font-bold text-slate-400 mb-3">匹配统计</h3>
-          <div v-if="store.matchResult" class="space-y-2 text-sm">
+          <div v-if="store.matchResult" class="space-y-3 text-sm">
             <div class="flex justify-between"><span class="text-slate-500">匹配状态</span><span :class="store.matchResult.matched ? 'text-green-400' : 'text-red-400'">{{ store.matchResult.matched ? '✓ 匹配成功' : '✗ 未匹配' }}</span></div>
             <div class="flex justify-between"><span class="text-slate-500">匹配文本</span><span class="text-cyan-400 font-mono truncate ml-2">{{ store.matchResult.matchText || '—' }}</span></div>
             <div class="flex justify-between"><span class="text-slate-500">总步数</span><span class="text-slate-300">{{ store.matchResult.totalSteps }}</span></div>
-            <div class="flex justify-between"><span class="text-slate-500">回溯次数</span><span :class="store.matchResult.backtracks > 0 ? 'text-orange-400 font-bold' : 'text-slate-300'">{{ store.matchResult.backtracks }}</span></div>
             <div class="flex justify-between"><span class="text-slate-500">耗时(ms)</span><span class="text-slate-300">{{ store.matchResult.duration }}</span></div>
+            <div class="border-t border-slate-700 pt-3 space-y-3">
+              <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">步骤分类统计</div>
+              <div v-if="store.stepStats" class="space-y-2">
+                <div class="flex justify-between items-center">
+                  <span class="text-slate-500">成功转移</span>
+                  <div class="flex items-center gap-2">
+                    <span class="text-green-400 font-bold">{{ store.stepStats.successSteps }}</span>
+                    <span class="text-green-400 text-xs">({{ store.stepStats.successRate }}%)</span>
+                  </div>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-slate-500">回溯</span>
+                  <div class="flex items-center gap-2">
+                    <span :class="store.stepStats.backtrackSteps > 0 ? 'text-orange-400 font-bold' : 'text-slate-300'">{{ store.stepStats.backtrackSteps }}</span>
+                    <span :class="store.stepStats.backtrackSteps > 0 ? 'text-orange-400 text-xs' : 'text-slate-500 text-xs'">({{ store.stepStats.backtrackRate }}%)</span>
+                  </div>
+                </div>
+                <div class="mt-3">
+                  <div class="h-2.5 bg-slate-700 rounded-full overflow-hidden flex">
+                    <div class="bg-green-500 transition-all duration-300" :style="{ width: store.stepStats.successRate + '%' }"></div>
+                    <div class="bg-orange-500 transition-all duration-300" :style="{ width: store.stepStats.backtrackRate + '%' }"></div>
+                  </div>
+                  <div class="flex justify-between mt-1.5 text-xs text-slate-500">
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-500 inline-block"></span>成功转移</span>
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>回溯</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
           <div v-else class="text-slate-500 text-sm">点击"执行匹配"开始</div>
         </div>
